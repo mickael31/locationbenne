@@ -26,7 +26,10 @@ export default function HomePage() {
             </ul>
 
             <div className="button-row hero-actions">
-              <NavLink to="/contact/" className="btn btn-primary">
+              <a href={`tel:${company.phoneRaw}`} className="btn btn-primary">
+                Appeler le {company.phoneLocalDisplay}
+              </a>
+              <NavLink to="/contact/" className="btn btn-ghost">
                 Demander un devis
               </NavLink>
               <NavLink to="/bennes/" className="btn btn-ghost">

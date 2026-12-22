@@ -32,43 +32,6 @@ function Header() {
     return () => window.removeEventListener("keydown", closeMenuWithEscape);
   }, [menuOpen]);
 
-  useEffect(() => {
-    function handlePhoneClick(event) {
-      const target = event.target;
-      if (!(target instanceof Element)) return;
-
-      const phoneLink = target.closest('a[href^="tel:"]');
-      if (!phoneLink) return;
-
-      if (
-        event.defaultPrevented ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      ) {
-        return;
-      }
-
-      const href = phoneLink.getAttribute("href");
-      if (!href) return;
-
-      event.preventDefault();
-      const confirmed = window.confirm(
-        `Voulez-vous appeler le ${company.phoneLocalDisplay} ?`,
-      );
-
-      if (confirmed) {
-        window.location.assign(href);
-      }
-    }
-
-    document.addEventListener("click", handlePhoneClick);
-    return () => {
-      document.removeEventListener("click", handlePhoneClick);
-    };
-  }, []);
 
   return (
     <header className="site-header">

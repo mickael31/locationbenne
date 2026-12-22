@@ -147,3 +147,17 @@ test("unknown frontend routes return the generated 404 page with status 404", as
   assert.match(htaccess, /ErrorDocument 404 \/404\.html/);
   assert.doesNotMatch(htaccess, /RewriteRule \. \/index\.html/);
 });
+
+test("the homepage makes native calling the first action and preserves quote access", async () => {
+  const homepage = await readFile(new URL("../src/pages/HomePage.jsx", import.meta.url), "utf8");
+  const heroActions = homepage.match(/<div className="button-row hero-actions">([\s\S]*?)<\/div>/)?.[1];
+  assert.ok(heroActions, "homepage hero actions must exist");
+  assert.match(heroActions.trim(), /^<a href=\{`tel:\$\{company\.phoneRaw\}`\} className="btn btn-primary">\s*Appeler/);
+  assert.match(heroActions, /<NavLink to="\/contact\/"/);
+  assert.match(heroActions, /<NavLink to="\/bennes\/"/);
+});
+
+test("native telephone links are not intercepted by a site dialogue", async () => {
+  const layout = await readFile(new URL("../src/components/SiteLayout.jsx", import.meta.url), "utf8");
+  assert.doesNotMatch(layout, /window\.confirm\(|handlePhoneClick/, "native tel links must not be intercepted by an extra site dialogue");
+});
