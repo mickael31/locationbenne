@@ -2200,9 +2200,7 @@ h3 {
 }
 
 .hero-premium::before {
-  background:
-    radial-gradient(circle at 89% 12%, rgba(184, 138, 49, 0.19), transparent 20rem),
-    linear-gradient(135deg, rgba(255, 253, 248, 0.92), rgba(239, 236, 227, 0.7));
+  background: var(--surface-warm);
 }
 
 .hero-grid {
@@ -2270,7 +2268,15 @@ h3 {
 }
 
 .hero-actions {
-  margin-top: 1.7rem;
+  margin-top: 1.35rem;
+}
+
+.hero-actions .btn {
+  border-radius: 0.6rem;
+}
+
+.hero-actions .btn-primary {
+  box-shadow: none;
 }
 
 .hero-facts {
@@ -2691,21 +2697,42 @@ summary::after {
   }
 
   .hero-premium {
-    padding-top: 2.6rem;
+    padding-top: 1.45rem;
   }
 
   .hero h1 {
-    max-width: 12ch;
-    font-size: clamp(2.35rem, 12vw, 3.25rem);
+    max-width: 16ch;
+    font-size: clamp(2.05rem, 9.6vw, 2.7rem);
+  }
+
+  .hero-lead {
+    line-height: 1.55;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-top: 1rem;
   }
 
   .hero-actions .btn {
     width: 100%;
+    padding-inline: 0.5rem;
+  }
+
+  .hero-actions .btn-primary {
+    grid-column: 1 / -1;
+    min-height: 48px;
   }
 
   .hero-actions .btn-ghost {
-    border-color: transparent;
+    border-color: rgba(20, 35, 44, 0.24);
     background: transparent;
+  }
+
+  .page-hero-contact {
+    padding-block: 2rem;
   }
 
   .hero-proof-list li:nth-child(3) {

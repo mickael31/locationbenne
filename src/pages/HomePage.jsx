@@ -19,12 +19,6 @@ export default function HomePage() {
             <h1>{home.hero.title}</h1>
             <p className="hero-lead">{home.hero.description}</p>
 
-            <ul className="hero-proof-list">
-              <li>Desserte vérifiée à Montauban, Toulouse, Albi et alentours.</li>
-              <li>Quatre volumes disponibles : 3, 7, 10 et 15 m³.</li>
-              <li>Déchets, accès et lieu de pose validés avant le devis.</li>
-            </ul>
-
             <div className="button-row hero-actions">
               <a href={`tel:${company.phoneRaw}`} className="btn btn-primary">
                 Appeler le {company.phoneLocalDisplay}
@@ -36,6 +30,12 @@ export default function HomePage() {
                 Voir les bennes
               </NavLink>
             </div>
+
+            <ul className="hero-proof-list">
+              <li>Desserte vérifiée à Montauban, Toulouse, Albi et alentours.</li>
+              <li>Quatre volumes disponibles : 3, 7, 10 et 15 m³.</li>
+              <li>Déchets, accès et lieu de pose validés avant le devis.</li>
+            </ul>
 
             <div className="hero-kpis hero-facts" aria-label="Nos repères de service">
               <article className="hero-kpi">

@@ -101,3 +101,8 @@ test("reveal enhancements never hide prerendered content after hydration", async
   assert.doesNotMatch(revealHook, /reveal-ready/);
   assert.doesNotMatch(styles, /\.reveal-ready \.fade-in/);
 });
+
+test("the primary homepage action is ahead of the longer proof list", async () => {
+  const source = await readProjectFile("src/pages/HomePage.jsx");
+  assert.ok(source.indexOf('className="button-row hero-actions"') < source.indexOf('className="hero-proof-list"'));
+});
